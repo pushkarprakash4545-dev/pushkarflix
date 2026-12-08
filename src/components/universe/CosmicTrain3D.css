@@ -1,0 +1,433 @@
+.train3d-viewport {
+  position: relative;
+  width: 380px;
+  height: 310px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+  flex-shrink: 0;
+}
+
+.train3d-nebula-halo {
+  position: absolute;
+  width: 340px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(224, 242, 254, 0.24) 0%,
+    rgba(196, 181, 253, 0.14) 44%,
+    transparent 74%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.train3d-scene {
+  position: relative;
+  width: 340px;
+  height: 210px;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* COSMIC PERSPECTIVE TRACK */
+.cosmic-rail-bed {
+  position: absolute;
+  bottom: 24px;
+  left: -20px;
+  right: -20px;
+  height: 34px;
+  transform: rotateX(72deg) translateZ(-12px);
+  transform-style: preserve-3d;
+}
+
+.rail-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(186, 230, 253, 0.65) 18%,
+    #ffffff 55%,
+    rgba(196, 181, 253, 0.7) 88%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px rgba(224, 242, 254, 0.65);
+}
+
+.rail-left {
+  top: 4px;
+}
+
+.rail-right {
+  bottom: 4px;
+}
+
+.rail-sleepers {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 14px;
+  animation: railScroll 1.2s linear infinite;
+}
+
+.rail-sleepers span {
+  width: 4px;
+  height: 100%;
+  background: rgba(224, 242, 254, 0.34);
+  border-radius: 2px;
+}
+
+.rail-warp-glow {
+  position: absolute;
+  inset: 6px 10%;
+  background: linear-gradient(90deg, transparent, rgba(224, 242, 254, 0.2), transparent);
+  filter: blur(8px);
+}
+
+/* MOVING TRAIN CONSIST */
+.train3d-consist {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  transform: translateZ(26px);
+  transform-style: preserve-3d;
+  animation: trainGlide 3.2s ease-in-out infinite;
+}
+
+/* TRAILING CARRIAGE */
+.train-coach {
+  position: relative;
+  width: 124px;
+  height: 58px;
+  border-radius: 10px 8px 6px 8px;
+  background: linear-gradient(
+    165deg,
+    rgba(30, 41, 59, 0.96) 0%,
+    rgba(12, 18, 34, 0.98) 60%,
+    rgba(6, 9, 18, 1) 100%
+  );
+  border: 1px solid rgba(224, 242, 254, 0.34);
+  box-shadow:
+    0 18px 34px rgba(0, 0, 0, 0.75),
+    inset 0 2px 0 rgba(255, 255, 255, 0.32);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.coach-roof {
+  position: absolute;
+  top: -5px;
+  left: 10px;
+  right: 10px;
+  height: 5px;
+  border-radius: 99px 99px 0 0;
+  background: linear-gradient(90deg, #bae6fd, #ffffff, #c4b5fd);
+  opacity: 0.78;
+}
+
+.coach-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.coach-windows {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.coach-windows span {
+  height: 15px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #ffffff 0%, #bae6fd 58%, #c4b5fd 100%);
+  box-shadow: 0 0 10px rgba(224, 242, 254, 0.55);
+}
+
+.coach-stripe {
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  color: rgba(224, 242, 254, 0.85);
+  border-top: 1px solid rgba(224, 242, 254, 0.25);
+  padding-top: 4px;
+}
+
+/* COUPLER */
+.train-coupler {
+  width: 10px;
+  height: 8px;
+  margin-bottom: 16px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #bae6fd, #ffffff);
+  box-shadow: 0 0 14px rgba(224, 242, 254, 0.85);
+}
+
+/* LEAD LOCOMOTIVE */
+.train-locomotive {
+  position: relative;
+  width: 164px;
+  height: 66px;
+  display: flex;
+  align-items: stretch;
+}
+
+.loco-crown-fin {
+  position: absolute;
+  top: -7px;
+  left: 14px;
+  width: 96px;
+  height: 7px;
+  border-radius: 99px 99px 0 0;
+  background: linear-gradient(90deg, #c4b5fd, #ffffff, #bae6fd);
+  box-shadow: 0 0 14px rgba(224, 242, 254, 0.5);
+}
+
+.loco-body {
+  position: relative;
+  width: 122px;
+  height: 66px;
+  border-radius: 8px 0 0 8px;
+  background: linear-gradient(
+    160deg,
+    rgba(36, 48, 72, 0.98) 0%,
+    rgba(13, 19, 36, 0.99) 58%,
+    rgba(6, 9, 18, 1) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-right: none;
+  box-shadow:
+    0 20px 38px rgba(0, 0, 0, 0.78),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.loco-windshield {
+  height: 18px;
+  width: 82%;
+  margin-left: auto;
+  border-radius: 6px 12px 4px 4px;
+  background: linear-gradient(125deg, #ffffff 0%, #bae6fd 52%, #c4b5fd 100%);
+  box-shadow: 0 0 16px rgba(224, 242, 254, 0.68);
+}
+
+.loco-side-windows {
+  display: flex;
+  gap: 6px;
+}
+
+.loco-side-windows span {
+  width: 24px;
+  height: 9px;
+  border-radius: 3px;
+  background: rgba(224, 242, 254, 0.65);
+}
+
+.loco-monogram {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+}
+
+.loco-nosecone {
+  position: relative;
+  width: 44px;
+  height: 66px;
+  background: linear-gradient(135deg, #ffffff 0%, #bae6fd 42%, #334155 96%);
+  clip-path: polygon(0 0, 42% 8%, 100% 72%, 88% 100%, 0 100%);
+  border-bottom: 2px solid #ffffff;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.72);
+}
+
+.loco-headlamp {
+  position: absolute;
+  right: 4px;
+  bottom: 12px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 18px #ffffff,
+    0 0 34px #bae6fd;
+}
+
+.headlamp-beam {
+  position: absolute;
+  left: 38px;
+  bottom: -6px;
+  width: 130px;
+  height: 46px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(186, 230, 253, 0.14) 45%,
+    transparent 100%
+  );
+  clip-path: polygon(0 38%, 100% 0, 100% 100%, 0 62%);
+  pointer-events: none;
+}
+
+/* SPINNING BOGIE WHEELS */
+.train-wheels {
+  position: absolute;
+  bottom: -7px;
+  left: 14px;
+  right: 22px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.wheel-spin {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #ffffff, #334155, #bae6fd, #1e293b);
+  border: 1.5px solid #e0f2fe;
+  box-shadow: 0 0 10px rgba(224, 242, 254, 0.55);
+  animation: wheelSpin 0.65s linear infinite;
+}
+
+/* SPEED TRAILS */
+.train-speed-trails {
+  position: absolute;
+  left: -68px;
+  top: 14px;
+  width: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trail-line {
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, rgba(224, 242, 254, 0.78));
+  animation: pulseTrail 1.4s ease-in-out infinite;
+}
+
+.t-one {
+  width: 48px;
+}
+
+.t-two {
+  width: 62px;
+  animation-delay: 0.25s;
+}
+
+.t-three {
+  width: 38px;
+  animation-delay: 0.5s;
+}
+
+.train3d-telemetry-pill {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 99px;
+  background: rgba(15, 22, 38, 0.78);
+  border: 1px solid rgba(224, 242, 254, 0.24);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-light);
+}
+
+.telemetry-gem {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #ffffff, #bae6fd, #c4b5fd);
+  box-shadow: 0 0 10px #ffffff;
+}
+
+@keyframes trainGlide {
+  0%,
+  100% {
+    transform: translateZ(26px) translateY(0px);
+  }
+  50% {
+    transform: translateZ(30px) translateY(-4px);
+  }
+}
+
+@keyframes wheelSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes railScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-28px);
+  }
+}
+
+@keyframes pulseTrail {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@media (max-width: 1180px) {
+  .train3d-viewport {
+    width: 330px;
+    height: 270px;
+  }
+
+  .train3d-scene {
+    transform: scale(0.88);
+  }
+}
+
+@media (max-width: 640px) {
+  .train3d-viewport {
+    width: 300px;
+    height: 245px;
+  }
+
+  .train3d-scene {
+    transform: scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .train3d-consist,
+  .wheel-spin,
+  .rail-sleepers,
+  .trail-line {
+    animation: none;
+  }
+}

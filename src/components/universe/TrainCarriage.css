@@ -1,0 +1,171 @@
+.train-journey-segment {
+  position: relative;
+  width: min(1280px, 94%);
+  margin: 0 auto;
+  padding-bottom: 18px;
+}
+
+.carriage-coupler-spine {
+  position: relative;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carriage-coupler-spine::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(224, 242, 254, 0.14),
+    rgba(255, 255, 255, 0.62),
+    rgba(196, 181, 253, 0.25)
+  );
+  box-shadow: 0 0 14px rgba(224, 242, 254, 0.45);
+}
+
+.coupler-joint {
+  position: relative;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  background: linear-gradient(135deg, #ffffff 0%, #bae6fd 52%, #c4b5fd 100%);
+  box-shadow: 0 0 18px rgba(224, 242, 254, 0.85);
+}
+
+.carriage-perspective-wrap {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.carriage-frame {
+  position: relative;
+  border-radius: 28px;
+  background: linear-gradient(
+    165deg,
+    rgba(14, 19, 32, 0.72) 0%,
+    rgba(8, 11, 20, 0.84) 55%,
+    rgba(5, 7, 14, 0.92) 100%
+  );
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(224, 242, 254, 0.16);
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+
+.carriage-header-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 13px 28px;
+  background: rgba(224, 242, 254, 0.04);
+  border-bottom: 1px solid rgba(224, 242, 254, 0.12);
+}
+
+.carriage-id-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+}
+
+.carriage-gem {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #ffffff, #bae6fd, #c4b5fd);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
+}
+
+.carriage-code {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.carriage-sep {
+  color: var(--accent-indigo);
+}
+
+.carriage-name {
+  color: var(--accent-ice);
+}
+
+.carriage-sector {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.carriage-interior .section-shell {
+  width: min(1160px, 92%);
+  padding: 56px 0 64px;
+}
+
+/* ILLUMINATED BOTTOM CHASSIS + BOGIE RAIL */
+.carriage-bogie-rail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 32px;
+  background: rgba(3, 5, 11, 0.9);
+  border-top: 1px solid rgba(224, 242, 254, 0.12);
+}
+
+.bogie-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bogie-wheel {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 18%, #bae6fd 58%, #334155 100%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 12px rgba(224, 242, 254, 0.55);
+}
+
+.chassis-beam {
+  flex: 1;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    rgba(224, 242, 254, 0.2),
+    rgba(255, 255, 255, 0.52),
+    rgba(196, 181, 253, 0.25)
+  );
+}
+
+@media (max-width: 768px) {
+  .train-journey-segment {
+    width: 95%;
+  }
+
+  .carriage-header-strip {
+    padding: 12px 18px;
+  }
+
+  .carriage-interior .section-shell {
+    padding: 40px 0 46px;
+  }
+
+  .carriage-bogie-rail {
+    padding: 9px 18px;
+  }
+}

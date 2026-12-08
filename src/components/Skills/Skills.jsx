@@ -1,85 +1,47 @@
+import { SKILL_CATEGORIES } from "../../data/portfolioData";
+import Reveal from "../common/Reveal";
+import Tilt3DCard from "../common/Tilt3DCard";
 import "./Skills.css";
 
 function Skills() {
-  const skillCategories = [
-    {
-      title: "Frontend",
-      skills: [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "React",
-        "Bootstrap",
-        "Responsive Design",
-      ],
-    },
-    {
-      title: "Backend",
-      skills: [
-        "Python",
-        "Node.js",
-        "PHP",
-        "REST API",
-      ],
-    },
-    {
-      title: "Database & Tools",
-      skills: [
-        "MySQL",
-        "Git",
-        "GitHub",
-        "VS Code",
-      ],
-    },
-    {
-      title: "Other Skills",
-      skills: [
-        "Cyber Security",
-        "UI/UX",
-        "Problem Solving",
-        "Teamwork",
-      ],
-    },
-  ];
-
   return (
-    <section className="skills" id="skills">
-
-      <div className="skills-container">
-
-        <div className="section-heading">
-          <span>MY EXPERTISE</span>
-          <h2>Skills & Technologies</h2>
+    <section className="section-shell skills-section" id="skills">
+      <Reveal>
+        <div className="section-header">
+          <span className="section-index">03 // ENGINEERING STACK</span>
+          <h2>
+            Technologies &amp; <span>Capabilities</span>
+          </h2>
           <p>
-            Technologies and tools I use to build modern web applications
-            and continuously improve my development skills.
+            Full-stack architecture across React interfaces, Python/FastAPI and
+            Express services, real-time WebSockets/WebRTC, and application security.
           </p>
         </div>
+      </Reveal>
 
-        <div className="skills-grid">
+      <div className="skills-grid">
+        {SKILL_CATEGORIES.map((category, idx) => (
+          <Reveal key={category.title} delay={idx * 0.08}>
+            <Tilt3DCard as="article" className="skill-card" maxTilt={6}>
+            <div className="skill-card-inner">
+              <div className="skill-card-head">
+                <span className="skill-index">{category.index}</span>
+                <h3>{category.title}</h3>
+                <p>{category.description}</p>
+              </div>
 
-          {skillCategories.map((category) => (
-            <div className="skill-card" key={category.title}>
-
-              <h3>{category.title}</h3>
-
-              <div className="skill-list">
-
+              <div className="skill-pill-wrap">
                 {category.skills.map((skill) => (
                   <span className="skill-pill" key={skill}>
                     {skill}
                   </span>
                 ))}
-
               </div>
-
             </div>
-          ))}
-
-        </div>
-
+            </Tilt3DCard>
+          </Reveal>
+        ))}
       </div>
-
     </section>
   );
 }

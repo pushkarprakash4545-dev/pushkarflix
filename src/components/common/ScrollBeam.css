@@ -1,0 +1,12 @@
+.scroll-diamond-beam {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform-origin: 0% 50%;
+  z-index: 90;
+  background: linear-gradient(90deg, #ffffff 0%, #cbd5e1 55%, #64748b 100%);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}

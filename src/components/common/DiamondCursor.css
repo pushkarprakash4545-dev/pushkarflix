@@ -1,0 +1,136 @@
+body.has-diamond-cursor,
+body.has-diamond-cursor * {
+  cursor: none !important;
+}
+
+.diamond-cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.diamond-cursor-layer.is-visible {
+  opacity: 1;
+}
+
+.diamond-follower-anchor,
+.diamond-core-anchor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Circular dashed lunar orbit path with tiny orbiting moon */
+.planet-orbit-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px dashed rgba(203, 213, 225, 0.36);
+  transform: translate(-50%, -50%) scale(1);
+  animation: moonOrbitSpin 4.5s linear infinite;
+  transition:
+    width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease;
+}
+
+.planet-moon-dot {
+  position: absolute;
+  top: -2.5px;
+  left: 50%;
+  width: 4.5px;
+  height: 4.5px;
+  margin-left: -2.25px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+}
+
+/* Tilted monochrome planetary ring around the cursor sphere */
+.planet-saturn-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.3px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.16);
+  transform: translate(-50%, -50%) rotate(-24deg) scale(1);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.diamond-cursor-layer.is-hover .planet-orbit-ring {
+  width: 42px;
+  height: 42px;
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.diamond-cursor-layer.is-hover .planet-saturn-ring {
+  transform: translate(-50%, -50%) rotate(-12deg) scale(1.42);
+  border-color: #ffffff;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.32);
+}
+
+.diamond-cursor-layer.is-pressed .planet-saturn-ring {
+  transform: translate(-50%, -50%) rotate(-24deg) scale(0.78);
+}
+
+/* Crescent-shaded monochrome chrome planet core */
+.planet-core-sphere {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 28%,
+    #ffffff 0%,
+    #cbd5e1 40%,
+    #475569 75%,
+    #090a0d 100%
+  );
+  border: 0.8px solid rgba(255, 255, 255, 0.68);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.55);
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.diamond-cursor-layer.is-hover .planet-core-sphere {
+  transform: translate(-50%, -50%) scale(1.28);
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.85);
+}
+
+.diamond-cursor-layer.is-pressed .planet-core-sphere {
+  transform: translate(-50%, -50%) scale(0.78);
+}
+
+@keyframes moonOrbitSpin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.has-diamond-cursor,
+  body.has-diamond-cursor * {
+    cursor: auto !important;
+  }
+
+  .diamond-cursor-layer {
+    display: none;
+  }
+}

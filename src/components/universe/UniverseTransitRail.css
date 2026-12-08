@@ -1,0 +1,141 @@
+.transit-rail-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 65;
+  width: min(820px, 92%);
+  pointer-events: none;
+}
+
+.transit-track-surface {
+  position: relative;
+  pointer-events: auto;
+  padding: 16px 20px 10px;
+  border-radius: 99px;
+  background: rgba(6, 9, 18, 0.86);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(224, 242, 254, 0.24);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.78),
+    0 0 28px rgba(224, 242, 254, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.transit-rail-wire {
+  position: absolute;
+  top: 14px;
+  left: 34px;
+  right: 34px;
+  height: 2px;
+  background: rgba(224, 242, 254, 0.14);
+  border-radius: 99px;
+}
+
+.transit-rail-active {
+  position: absolute;
+  top: 14px;
+  left: 34px;
+  right: 34px;
+  height: 2px;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, #ffffff, #bae6fd, #c4b5fd);
+  box-shadow: 0 0 12px rgba(224, 242, 254, 0.72);
+  border-radius: 99px;
+}
+
+/* SCROLL-DRIVEN MINIATURE MOVING TRAIN */
+.mini-moving-train {
+  position: absolute;
+  top: 7px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.mini-coach {
+  width: 14px;
+  height: 7px;
+  border-radius: 3px;
+  background: rgba(186, 230, 253, 0.85);
+  border: 1px solid #ffffff;
+}
+
+.mini-loco {
+  width: 20px;
+  height: 9px;
+  border-radius: 3px 8px 3px 3px;
+  background: linear-gradient(90deg, #bae6fd, #ffffff);
+  box-shadow:
+    0 0 14px #ffffff,
+    4px 0 16px rgba(186, 230, 253, 0.85);
+}
+
+.transit-stations-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.station-stop-btn {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.station-gem {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border-radius: 1.5px;
+  background: #0c1220;
+  border: 1px solid rgba(224, 242, 254, 0.35);
+  transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.station-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.station-stop-btn:hover,
+.station-stop-btn.is-active {
+  color: #ffffff;
+}
+
+.station-stop-btn.is-active .station-gem {
+  background: linear-gradient(135deg, #ffffff, #bae6fd, #c4b5fd);
+  border-color: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 720px) {
+  .transit-track-surface {
+    padding: 14px 12px 9px;
+  }
+
+  .station-label {
+    font-size: 0.56rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .station-label {
+    display: none;
+  }
+}

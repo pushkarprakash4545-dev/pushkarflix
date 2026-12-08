@@ -1,0 +1,44 @@
+.mobius-stage {
+  position: relative;
+  width: 390px;
+  height: 360px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.mobius-glow {
+  position: absolute;
+  width: 320px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(148, 163, 184, 0.06) 46%,
+    transparent 74%
+  );
+  filter: blur(28px);
+}
+
+.mobius-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 28px 44px rgba(0, 0, 0, 0.85));
+}
+
+@media (max-width: 1180px) {
+  .mobius-stage {
+    width: 330px;
+    height: 300px;
+  }
+}
+
+@media (max-width: 640px) {
+  .mobius-stage {
+    width: 290px;
+    height: 265px;
+  }
+}

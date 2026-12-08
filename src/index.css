@@ -1,242 +1,258 @@
 /* =========================================
-   GLOBAL RESET
+   OPTION 8 — SWISS GRID & LIQUID CHROME 3D
 ========================================= */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+  --bg-obsidian: #0c0d10;
+  --bg-obsidian-deep: #07080a;
+  --bg-surface: rgba(17, 19, 24, 0.86);
+  --bg-elevated: rgba(24, 27, 34, 0.92);
+  --bg-glass: rgba(14, 16, 20, 0.88);
 
-    font-family: "Poppins", sans-serif;
+  --chrome-bright: #ffffff;
+  --chrome-silver: #d4d8e0;
+  --chrome-steel: #8f96a3;
+  --chrome-dark: #474d59;
+
+  --accent: #e2e8f0;
+  --accent-light: #ffffff;
+  --accent-indigo: #94a3b8;
+  --accent-ice: #d4d8e0;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #a1a8b5;
+  --text-muted: #646b78;
+
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.36);
+  --grid-hairline: rgba(255, 255, 255, 0.055);
+
+  --emerald: #4ade80;
+  --emerald-soft: rgba(74, 222, 128, 0.12);
+
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
 }
 
-
-/* =========================================
-   HTML
-========================================= */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
 html {
-    scroll-behavior: smooth;
-
-    width: 100%;
-
-    overflow-x: hidden;
+  scroll-behavior: smooth;
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--bg-obsidian);
 }
-
-
-/* =========================================
-   BODY
-========================================= */
 
 body {
-    width: 100%;
-    min-width: 0;
-
-    background: #080808;
-
-    color: white;
-
-    overflow-x: hidden;
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
-
-
-/* =========================================
-   ROOT
-========================================= */
 
 #root {
-    width: 100%;
-    min-width: 0;
-
-    overflow-x: hidden;
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
 }
 
-
 /* =========================================
-   WEBSITE CONTENT
+   SWISS CHARCOAL GRAPHITE + HAIRLINE GRID
 ========================================= */
+
+.obsidian-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle 680px at 54% 40%,
+      rgba(226, 232, 240, 0.075) 0%,
+      rgba(148, 163, 184, 0.025) 45%,
+      transparent 78%
+    ),
+    linear-gradient(180deg, #0d0e12 0%, #090a0d 60%, #060709 100%);
+}
+
+.obsidian-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cpath d='M96 0H0V96' fill='none' stroke='rgba(255,255,255,0.055)' stroke-width='1'/%3E%3Cpath d='M0 -4V4M-4 0H4M96 -4V4M92 0H100M0 92V100M-4 96H4' stroke='rgba(255,255,255,0.22)' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
 
 .site-content {
-    position: relative;
-
-    z-index: 2;
-
-    width: 100%;
-
-    min-width: 0;
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-width: 0;
 }
 
-
 /* =========================================
-   PERMANENT BACKGROUND
+   SWISS SECTION HAIRLINE DIVIDERS
 ========================================= */
 
-.site-background {
-    position: fixed;
-
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    z-index: -3;
-
-    background-image: url("./assets/hero.webp");
-
-    background-size: cover;
-
-    background-position: center;
-
-    background-repeat: no-repeat;
-
-    pointer-events: none;
+.diamond-divider {
+  position: relative;
+  width: min(1240px, 90%);
+  height: 1px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.12);
 }
 
-
-/* =========================================
-   DARK CINEMATIC OVERLAY
-========================================= */
-
-.site-overlay {
-    position: fixed;
-
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    z-index: -2;
-
-    background: linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0.15),
-        rgba(0, 0, 0, 0.55),
-        rgba(0, 0, 0, 0.75)
-    );
-
-    pointer-events: none;
+.diamond-divider::before,
+.diamond-divider::after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-52%);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.45);
+  background: var(--bg-obsidian);
+  padding: 0 4px;
 }
 
+.diamond-divider::before {
+  left: 0;
+}
+
+.diamond-divider::after {
+  right: 0;
+}
 
 /* =========================================
-   SECTIONS
+   SHARED SECTION CHROME
 ========================================= */
+
+.section-shell {
+  width: min(1240px, 90%);
+  margin: 0 auto;
+  padding: 88px 0;
+}
+
+.section-header {
+  max-width: 700px;
+  margin-bottom: 48px;
+}
+
+.section-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--chrome-silver);
+  margin-bottom: 16px;
+}
+
+.section-index::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--chrome-bright);
+}
+
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+.section-header h2 span {
+  background: linear-gradient(125deg, #ffffff 0%, #cbd5e1 52%, #64748b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-header p {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  line-height: 1.68;
+}
 
 section {
-    width: 100%;
-
-    max-width: 100%;
-
-    scroll-margin-top: 110px;
+  width: 100%;
+  max-width: 100%;
+  scroll-margin-top: 96px;
 }
-
-
-/* =========================================
-   IMAGES
-========================================= */
 
 img {
-    display: block;
-
-    max-width: 100%;
+  display: block;
+  max-width: 100%;
 }
-
-
-/* =========================================
-   BUTTONS
-========================================= */
 
 button {
-    font-family: inherit;
+  font-family: inherit;
+  cursor: pointer;
 }
-
-
-/* =========================================
-   LINKS
-========================================= */
 
 a {
-    text-decoration: none;
+  text-decoration: none;
+  color: inherit;
 }
-
-
-/* =========================================
-   TEXT SELECTION
-========================================= */
 
 ::selection {
-    background: #E50914;
-
-    color: white;
+  background: #ffffff;
+  color: #090a0d;
 }
 
-
-/* =========================================
-   SCROLLBAR
-========================================= */
-
 ::-webkit-scrollbar {
-    width: 9px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #111;
+  background: #090a0d;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #E50914;
-
-    border-radius: 50px;
+  background: linear-gradient(180deg, #e2e8f0, #64748b);
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #ff3d46;
+  background: #ffffff;
 }
-
-
-/* ==================================================
-   MOBILE GLOBAL FIXES
-================================================== */
 
 @media (max-width: 768px) {
+  .section-shell {
+    width: min(1240px, 92%);
+    padding: 68px 0;
+  }
 
-    html {
-        overflow-x: hidden;
-    }
-
-    body {
-        overflow-x: hidden;
-    }
-
-    .site-background {
-        background-position: 60% center;
-
-        /*
-           Fixed backgrounds can behave badly
-           on mobile browsers, so keep the
-           background visually stable without
-           unnecessary GPU work.
-        */
-        background-attachment: scroll;
-    }
-
-    section {
-        scroll-margin-top: 90px;
-    }
-}
-
-
-/* ==================================================
-   SMALL PHONES
-================================================== */
-
-@media (max-width: 480px) {
-
-    .site-background {
-        background-position: 65% center;
-    }
-
-    section {
-        scroll-margin-top: 80px;
-    }
+  section {
+    scroll-margin-top: 84px;
+  }
 }

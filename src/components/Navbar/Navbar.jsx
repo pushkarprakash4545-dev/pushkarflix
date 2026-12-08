@@ -1,40 +1,29 @@
-
 import { useEffect, useState } from "react";
-import {
-  House,
-  GraduationCap,
-  Box,
-  ChartNoAxesColumn,
-  UserRound,
-  Mail,
-  Menu,
-  X,
-} from "lucide-react";
+import { FileDown, Menu, X } from "lucide-react";
+import { PERSONAL_INFO } from "../../data/portfolioData";
 import "./Navbar.css";
+
+const NAV_ITEMS = [
+  { name: "SYSTEMS", id: "projects" },
+  { name: "EXPERIENCE", id: "experience" },
+  { name: "STACK", id: "skills" },
+  { name: "EDUCATION", id: "education" },
+  { name: "ABOUT", id: "about" },
+  { name: "CONTACT", id: "contact" },
+];
 
 function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  const navItems = [
-    { name: "Home", id: "home", Icon: House },
-    { name: "Education", id: "education", Icon: GraduationCap },
-    { name: "Projects", id: "projects", Icon: Box },
-    { name: "Skills", id: "skills", Icon: ChartNoAxesColumn },
-    { name: "About", id: "about", Icon: UserRound },
-    { name: "Contact", id: "contact", Icon: Mail },
-  ];
-
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
+      setScrolled(window.scrollY > 24);
 
       let currentSection = "home";
-
-      navItems.forEach(({ id }) => {
+      NAV_ITEMS.forEach(({ id }) => {
         const section = document.getElementById(id);
-
         if (section && section.getBoundingClientRect().top <= 180) {
           currentSection = id;
         }
@@ -54,76 +43,83 @@ function Navbar() {
     setMenuOpen(false);
 
     const section = document.getElementById(id);
-
     if (section) {
-      section.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
       window.history.replaceState(null, "", `#${id}`);
     }
   };
 
   return (
     <header className={`navbar ${scrolled ? "scrolled" : ""}`}>
-      <div className="logo" onClick={() => handleNavigation("home")}>
-        <h2>
-          PUSHKAR <span>FLIX</span>
-        </h2>
+      <div className="navbar-inner">
+        <button
+          type="button"
+          className="brand-mark"
+          onClick={() => handleNavigation("home")}
+        >
+          <span className="brand-monogram">PUSHKAR PRAKASH</span>
+          <span className="brand-tag">[02 LIVE SYSTEMS]</span>
+          <span className="brand-led" aria-hidden="true" />
+        </button>
+
+        <nav className="nav-links" aria-label="Main navigation">
+          {NAV_ITEMS.map(({ name, id }) => (
+            <button
+              key={id}
+              type="button"
+              className={`nav-link-btn ${activeSection === id ? "active" : ""}`}
+              onClick={() => handleNavigation(id)}
+            >
+              <span>{name}</span>
+            </button>
+          ))}
+        </nav>
+
+        <div className="nav-actions">
+          <a
+            href={PERSONAL_INFO.resumePath}
+            download
+            className="nav-resume-btn"
+          >
+            <FileDown size={14} />
+            <span>[RESUME]</span>
+          </a>
+
+          <button
+            className="menu-btn"
+            type="button"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
 
-      <nav className="nav-links" aria-label="Main navigation">
-        {navItems.map(({ name, id, Icon }) => (
-          <div
-            key={id}
-            className={`nav-item ${activeSection === id ? "active" : ""}`}
-            onClick={() => handleNavigation(id)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                handleNavigation(id);
-              }
-            }}
+      {menuOpen && (
+        <div className="mobile-drawer">
+          {NAV_ITEMS.map(({ name, id }) => (
+            <button
+              key={id}
+              type="button"
+              className={`mobile-drawer-link ${activeSection === id ? "active" : ""}`}
+              onClick={() => handleNavigation(id)}
+            >
+              {name}
+            </button>
+          ))}
+          <a
+            href={PERSONAL_INFO.resumePath}
+            download
+            className="mobile-drawer-resume"
+            onClick={() => setMenuOpen(false)}
           >
-            <Icon size={18} strokeWidth={2} />
-            <span>{name}</span>
-          </div>
-        ))}
-      </nav>
-
-      <button
-        className="menu-btn"
-        type="button"
-        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-        aria-expanded={menuOpen}
-        onClick={() => setMenuOpen((previous) => !previous)}
-      >
-        {menuOpen ? <X size={26} /> : <Menu size={26} />}
-      </button>
-
-      <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
-        {navItems.map(({ name, id, Icon }) => (
-          <div
-            key={id}
-            className={`mobile-nav-item ${activeSection === id ? "active" : ""}`}
-            onClick={() => handleNavigation(id)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                handleNavigation(id);
-              }
-            }}
-          >
-            <Icon size={19} />
-            <span>{name}</span>
-          </div>
-        ))}
-      </div>
+            <FileDown size={15} />
+            <span>DOWNLOAD RESUME</span>
+          </a>
+        </div>
+      )}
     </header>
   );
 }

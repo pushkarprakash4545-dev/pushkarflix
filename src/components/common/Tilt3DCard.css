@@ -1,0 +1,45 @@
+.tilt3d-perspective {
+  perspective: 1100px;
+}
+
+.tilt3d-card {
+  position: relative;
+  border-radius: 8px;
+  background: linear-gradient(
+    155deg,
+    rgba(22, 24, 30, 0.92) 0%,
+    rgba(13, 15, 19, 0.96) 55%,
+    rgba(9, 10, 13, 0.98) 100%
+  );
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition:
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.tilt3d-card:hover {
+  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 32px 64px rgba(0, 0, 0, 0.85),
+    0 0 28px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.tilt3d-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tilt3d-inner {
+  position: relative;
+  z-index: 2;
+  transform: translateZ(14px);
+}

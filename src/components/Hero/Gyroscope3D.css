@@ -1,0 +1,283 @@
+.gyro-stage {
+  position: relative;
+  width: 340px;
+  height: 340px;
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.gyro-halo {
+  position: absolute;
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(186, 230, 253, 0.16) 36%,
+    rgba(196, 181, 253, 0.1) 58%,
+    transparent 76%
+  );
+  filter: blur(28px);
+}
+
+.gyro-assembly {
+  position: relative;
+  width: 290px;
+  height: 290px;
+  transform-style: preserve-3d;
+  display: grid;
+  place-items: center;
+}
+
+.gyro-ring {
+  position: absolute;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+}
+
+.ring-obsidian-outer {
+  width: 280px;
+  height: 280px;
+  border: 12px solid transparent;
+  background:
+    linear-gradient(#06080f, #06080f) padding-box,
+    conic-gradient(
+      from 35deg,
+      rgba(255, 255, 255, 0.88),
+      #1e293b 24%,
+      rgba(186, 230, 253, 0.92) 48%,
+      #111827 72%,
+      rgba(196, 181, 253, 0.82) 88%,
+      rgba(255, 255, 255, 0.88)
+    ) border-box;
+  box-shadow:
+    inset 0 0 32px rgba(4, 7, 16, 0.92),
+    0 22px 52px rgba(2, 4, 10, 0.78);
+  animation: gyroSpinA 18s linear infinite;
+}
+
+.ring-bronze-primary {
+  width: 236px;
+  height: 236px;
+  border: 9px solid transparent;
+  background:
+    linear-gradient(transparent, transparent) padding-box,
+    conic-gradient(
+      from 110deg,
+      #ffffff,
+      #bae6fd 26%,
+      #334155 50%,
+      #c4b5fd 74%,
+      #f8fafc 92%,
+      #ffffff
+    ) border-box;
+  box-shadow: 0 0 32px rgba(224, 242, 254, 0.25);
+  animation: gyroSpinB 14s linear infinite;
+}
+
+.ring-bronze-inner {
+  width: 184px;
+  height: 184px;
+  border: 6px solid transparent;
+  background:
+    linear-gradient(transparent, transparent) padding-box,
+    conic-gradient(
+      from 200deg,
+      #334155,
+      #ffffff 30%,
+      #0f172a 56%,
+      #c4b5fd 82%,
+      #334155
+    ) border-box;
+  animation: gyroSpinC 11s linear infinite;
+}
+
+.ring-obsidian-cross {
+  width: 140px;
+  height: 140px;
+  border: 3px solid rgba(255, 255, 255, 0.52);
+  box-shadow:
+    inset 0 0 22px rgba(224, 242, 254, 0.25),
+    0 0 22px rgba(5, 8, 18, 0.85);
+  animation: gyroSpinD 9s linear infinite;
+}
+
+/* Diamond-cut floating prism shards */
+.gyro-arc {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #ffffff 0%, #bae6fd 48%, #c4b5fd 100%);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.45);
+}
+
+.arc-top-left {
+  top: 14px;
+  left: 22px;
+  transform: translateZ(38px) scale(0.95);
+  animation: floatArc 5.4s ease-in-out infinite;
+}
+
+.arc-top-right {
+  top: 22px;
+  right: 16px;
+  background: linear-gradient(135deg, #e0f2fe 0%, #475569 85%);
+  transform: translateZ(46px) scale(0.75);
+  animation: floatArc 6.2s ease-in-out infinite reverse;
+}
+
+.arc-bottom-left {
+  bottom: 24px;
+  left: 24px;
+  background: linear-gradient(135deg, #c4b5fd 0%, #334155 90%);
+  transform: translateZ(28px) scale(0.72);
+  animation: floatArc 6.8s ease-in-out infinite;
+}
+
+.arc-bottom-right {
+  bottom: 16px;
+  right: 22px;
+  transform: translateZ(42px) scale(0.9);
+  animation: floatArc 5.8s ease-in-out infinite reverse;
+}
+
+/* Cut Diamond Crystal Core */
+.diamond-core {
+  position: relative;
+  width: 72px;
+  height: 76px;
+  transform: translateZ(36px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 0 24px rgba(224, 242, 254, 0.52));
+  animation: diamondFloat 4.6s ease-in-out infinite;
+}
+
+.diamond-crown {
+  width: 72px;
+  height: 26px;
+  clip-path: polygon(22% 0%, 78% 0%, 100% 100%, 0% 100%);
+  background: linear-gradient(
+    115deg,
+    #ffffff 0%,
+    #e0f2fe 36%,
+    #93c5fd 62%,
+    #c4b5fd 84%,
+    #ffffff 100%
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.diamond-pavilion {
+  width: 72px;
+  height: 50px;
+  clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(186, 230, 253, 0.72) 32%,
+    rgba(148, 163, 184, 0.55) 60%,
+    rgba(196, 181, 253, 0.82) 100%
+  );
+}
+
+.diamond-glint {
+  position: absolute;
+  top: 4px;
+  left: 20px;
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle, #ffffff 0%, transparent 72%);
+}
+
+@keyframes gyroSpinA {
+  0% {
+    transform: rotateX(64deg) rotateY(-24deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(64deg) rotateY(-24deg) rotateZ(360deg);
+  }
+}
+
+@keyframes gyroSpinB {
+  0% {
+    transform: rotateX(-52deg) rotateY(42deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(-52deg) rotateY(42deg) rotateZ(-360deg);
+  }
+}
+
+@keyframes gyroSpinC {
+  0% {
+    transform: rotateX(28deg) rotateY(66deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(28deg) rotateY(66deg) rotateZ(360deg);
+  }
+}
+
+@keyframes gyroSpinD {
+  0% {
+    transform: rotateX(-72deg) rotateY(-18deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(-72deg) rotateY(-18deg) rotateZ(-360deg);
+  }
+}
+
+@keyframes floatArc {
+  0%,
+  100% {
+    margin-top: 0;
+  }
+  50% {
+    margin-top: -7px;
+  }
+}
+
+@keyframes diamondFloat {
+  0%,
+  100% {
+    transform: translateZ(36px) translateY(0px);
+  }
+  50% {
+    transform: translateZ(42px) translateY(-5px);
+  }
+}
+
+@media (max-width: 1180px) {
+  .gyro-stage {
+    width: 290px;
+    height: 290px;
+  }
+
+  .gyro-assembly {
+    transform: scale(0.86);
+  }
+}
+
+@media (max-width: 900px) {
+  .gyro-stage {
+    width: 260px;
+    height: 260px;
+  }
+
+  .gyro-assembly {
+    transform: scale(0.78);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gyro-ring,
+  .gyro-arc,
+  .diamond-core {
+    animation: none;
+  }
+}

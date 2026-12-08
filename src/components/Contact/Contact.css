@@ -1,326 +1,180 @@
-.contact {
-    width: 100%;
-
-    padding: 100px 6%;
-
-    background: rgba(8, 8, 8, 0.62);
-
-    backdrop-filter: blur(2px);
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: stretch;
 }
 
-.contact-container {
-    width: 100%;
-
-    max-width: 1300px;
-
-    margin: auto;
-
-    text-align: center;
+.contact-cards-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-
-/* =========================================
-   CONTACT HEADING
-========================================= */
-
-.contact-heading span {
-    display: block;
-
-    color: #E50914;
-
-    letter-spacing: 4px;
-
-    font-size: 14px;
-
-    font-weight: 700;
+.contact-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.contact-heading h2 {
-    color: white;
-
-    font-size: clamp(38px, 4vw, 48px);
-
-    line-height: 1.15;
-
-    margin: 18px 0;
+.contact-tile {
+  padding: 20px;
+  border-radius: 6px;
+  background: linear-gradient(155deg, rgba(22, 24, 30, 0.92), rgba(10, 11, 14, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.contact-heading p {
-    color: #c5c5c5;
-
-    width: min(650px, 100%);
-
-    margin: auto;
-
-    line-height: 1.8;
-
-    font-size: 16px;
+.tile-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chrome-silver);
 }
 
-
-/* =========================================
-   CONTACT CARDS
-========================================= */
-
-.contact-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
-    gap: 25px;
-
-    margin-top: 60px;
+.copy-pill {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
 }
 
-.contact-card {
-    background: #121212;
-
-    padding: 35px;
-
-    border-radius: 18px;
-
-    border: 1px solid rgba(255, 255, 255, 0.08);
-
-    transition:
-        transform 0.3s ease,
-        border-color 0.3s ease;
+.tile-value {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #ffffff;
+  word-break: break-word;
 }
 
-.contact-card:hover {
-    transform: translateY(-6px);
-
-    border-color: rgba(229, 9, 20, 0.7);
+.contact-links-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
 }
 
-.contact-card h3 {
-    color: white;
-
-    margin-bottom: 10px;
-
-    font-size: 20px;
+.channel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.contact-card p {
-    color: #c5c5c5;
-
-    line-height: 1.6;
-
-    overflow-wrap: anywhere;
+.channel-btn:hover {
+  transform: translateY(-2px);
+  border-color: #ffffff;
 }
 
-
-/* =========================================
-   SOCIAL BUTTONS
-========================================= */
-
-.social-buttons {
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
-    flex-wrap: wrap;
-
-    gap: 15px;
-
-    margin-top: 50px;
+.channel-btn.is-gold {
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+  border-color: transparent;
+  color: #090a0d;
 }
 
-.social-buttons a {
-    display: inline-flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    min-width: 120px;
-
-    background: #E50914;
-
-    color: white;
-
-    padding: 14px 28px;
-
-    border-radius: 50px;
-
-    text-decoration: none;
-
-    font-weight: 600;
-
-    transition:
-        transform 0.3s ease,
-        background 0.3s ease;
+.contact-form {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.social-buttons a:hover {
-    background: #b20710;
-
-    transform: translateY(-3px);
+.form-head span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--chrome-silver);
+  margin-bottom: 4px;
 }
 
-
-/* ==================================================
-   TABLET
-================================================== */
-
-@media (max-width: 768px) {
-
-    .contact {
-        padding: 75px 25px;
-    }
-
-    .contact-heading span {
-        font-size: 12px;
-
-        letter-spacing: 3px;
-    }
-
-    .contact-heading h2 {
-        font-size: 36px;
-    }
-
-    .contact-heading p {
-        font-size: 14px;
-
-        line-height: 1.75;
-    }
-
-    .contact-grid {
-        grid-template-columns: 1fr;
-
-        gap: 18px;
-
-        margin-top: 45px;
-    }
-
-    .contact-card {
-        padding: 25px;
-
-        border-radius: 17px;
-    }
-
-    .contact-card h3 {
-        font-size: 18px;
-    }
-
-    .contact-card p {
-        font-size: 14px;
-    }
-
-    .social-buttons {
-        margin-top: 35px;
-
-        gap: 12px;
-    }
-
-    .social-buttons a {
-        min-width: 110px;
-
-        padding: 12px 22px;
-
-        font-size: 14px;
-    }
+.form-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  color: #ffffff;
 }
 
-
-/* ==================================================
-   SMALL PHONES
-================================================== */
-
-@media (max-width: 480px) {
-
-    .contact {
-        padding: 65px 18px;
-    }
-
-    .contact-heading span {
-        font-size: 11px;
-
-        letter-spacing: 2.5px;
-    }
-
-    .contact-heading h2 {
-        font-size: 31px;
-
-        margin: 15px 0;
-    }
-
-    .contact-heading p {
-        font-size: 13px;
-
-        line-height: 1.7;
-    }
-
-    .contact-grid {
-        gap: 15px;
-
-        margin-top: 35px;
-    }
-
-    .contact-card {
-        padding: 22px 18px;
-
-        border-radius: 16px;
-    }
-
-    .contact-card h3 {
-        font-size: 17px;
-
-        margin-bottom: 8px;
-    }
-
-    .contact-card p {
-        font-size: 13px;
-
-        line-height: 1.6;
-    }
-
-    .social-buttons {
-        flex-direction: column;
-
-        width: 100%;
-
-        gap: 10px;
-
-        margin-top: 30px;
-    }
-
-    .social-buttons a {
-        width: 100%;
-
-        min-width: 0;
-
-        padding: 12px 20px;
-
-        font-size: 14px;
-    }
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
+.field-group span {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
 
-/* ==================================================
-   VERY SMALL PHONES
-================================================== */
+.field-group input,
+.field-group textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(8, 9, 12, 0.88);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
 
-@media (max-width: 360px) {
+.field-group input:focus,
+.field-group textarea:focus {
+  border-color: #ffffff;
+}
 
-    .contact {
-        padding-left: 15px;
+.dispatch-btn {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+  color: #090a0d;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.84rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
 
-        padding-right: 15px;
-    }
+.dispatch-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(255, 255, 255, 0.18);
+}
 
-    .contact-heading h2 {
-        font-size: 28px;
-    }
+@media (max-width: 960px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
 
-    .contact-card {
-        padding: 20px 15px;
-    }
-
-    .contact-card p {
-        font-size: 12px;
-    }
-
+@media (max-width: 600px) {
+  .contact-info-grid {
+    grid-template-columns: 1fr;
+  }
 }

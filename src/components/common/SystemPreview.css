@@ -1,0 +1,351 @@
+.sys-preview {
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #08090c;
+  overflow: hidden;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.72);
+}
+
+.sys-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: #12141a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sys-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.sys-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.sys-url {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sys-live-pill {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  border: 1px solid rgba(74, 222, 128, 0.28);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+/* CHATSPHERE MINI UI */
+
+.chat-ui-shell {
+  display: grid;
+  grid-template-columns: 102px 1fr;
+  min-height: 148px;
+  background: #f5f5f5;
+  color: #111;
+}
+
+.is-compact .chat-ui-shell {
+  min-height: 118px;
+  grid-template-columns: 84px 1fr;
+}
+
+.chat-ui-sidebar {
+  background: #ffffff;
+  border-right: 1px solid #e4e4e7;
+  padding: 9px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.chat-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #09090b;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #f0f0f2;
+}
+
+.chat-cs-mark {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  background: #09090b;
+  color: #fff;
+  font-size: 0.54rem;
+  font-weight: 800;
+}
+
+.chat-thread {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 5px;
+}
+
+.chat-thread.is-active {
+  background: #f4f4f5;
+}
+
+.thread-avatar {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #18181b;
+  flex-shrink: 0;
+}
+
+.thread-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.thread-lines span {
+  height: 3.5px;
+  border-radius: 99px;
+  background: #d4d4d8;
+}
+
+.thread-lines .line-short {
+  width: 72%;
+  background: #52525b;
+}
+
+.thread-lines .line-mid {
+  width: 85%;
+  background: #71717a;
+}
+
+.thread-lines .line-tiny {
+  width: 52%;
+}
+
+.chat-ui-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 9px;
+  gap: 6px;
+}
+
+.chat-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: #27272a;
+}
+
+.chat-peer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.online-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #16a34a;
+  display: inline-block;
+}
+
+.chat-stage-actions {
+  display: flex;
+  gap: 6px;
+  color: #18181b;
+}
+
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.chat-bubble {
+  max-width: 88%;
+  padding: 5px 8px;
+  border-radius: 7px;
+  font-size: 0.6rem;
+  line-height: 1.35;
+}
+
+.chat-bubble.incoming {
+  align-self: flex-start;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  color: #18181b;
+}
+
+.chat-bubble.outgoing {
+  align-self: flex-end;
+  background: #111113;
+  color: #ffffff;
+}
+
+.chat-input-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 99px;
+  font-size: 0.58rem;
+  color: #71717a;
+}
+
+/* PHISHGUARD MINI UI (Graphite + Chrome Telemetry) */
+
+.phish-ui-shell {
+  padding: 11px;
+  background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.06), #090a0d 65%);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 148px;
+}
+
+.is-compact .phish-ui-shell {
+  min-height: 118px;
+  padding: 9px;
+  gap: 7px;
+}
+
+.phish-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.phish-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.phish-badge {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  color: var(--chrome-silver);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.phish-scan-input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-secondary);
+}
+
+.phish-scan-input span:nth-child(2) {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.phish-scan-btn {
+  color: #090a0d;
+  background: #ffffff;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-size: 0.54rem;
+}
+
+.phish-metrics-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  flex: 1;
+}
+
+.phish-metric-box,
+.phish-verdict-box {
+  padding: 7px 8px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.phish-metric-box small,
+.phish-verdict-box small {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.phish-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 26px;
+  margin-top: 5px;
+}
+
+.phish-bars span {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(180deg, #ffffff, #64748b);
+}
+
+.phish-verdict-box strong {
+  font-size: 0.7rem;
+  color: #ffffff;
+  margin: 3px 0;
+}
+
+.phish-progress-track {
+  height: 5px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.phish-progress-fill {
+  width: 78%;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #cbd5e1, #ffffff);
+}
