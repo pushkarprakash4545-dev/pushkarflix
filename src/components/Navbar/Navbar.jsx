@@ -38,6 +38,15 @@ function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
+
   const handleNavigation = (id) => {
     setActiveSection(id);
     setMenuOpen(false);
@@ -50,77 +59,87 @@ function Navbar() {
   };
 
   return (
-    <header className={`navbar ${scrolled ? "scrolled" : ""}`}>
-      <div className="navbar-inner">
-        <button
-          type="button"
-          className="brand-mark"
-          onClick={() => handleNavigation("home")}
-        >
-          <span className="brand-monogram">PUSHKAR PRAKASH</span>
-          <span className="brand-tag">[02 LIVE SYSTEMS]</span>
-          <span className="brand-led" aria-hidden="true" />
-        </button>
-
-        <nav className="nav-links" aria-label="Main navigation">
-          {NAV_ITEMS.map(({ name, id }) => (
-            <button
-              key={id}
-              type="button"
-              className={`nav-link-btn ${activeSection === id ? "active" : ""}`}
-              onClick={() => handleNavigation(id)}
-            >
-              <span>{name}</span>
-            </button>
-          ))}
-        </nav>
-
-        <div className="nav-actions">
-          <a
-            href={PERSONAL_INFO.resumePath}
-            download
-            className="nav-resume-btn"
-          >
-            <FileDown size={14} />
-            <span>[RESUME]</span>
-          </a>
-
+    <>
+      <header className={`navbar ${scrolled ? "scrolled" : ""}`}>
+        <div className="navbar-inner">
           <button
-            className="menu-btn"
             type="button"
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((prev) => !prev)}
+            className="brand-mark"
+            onClick={() => handleNavigation("home")}
           >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            <span className="brand-monogram">PUSHKAR PRAKASH</span>
+            <span className="brand-tag">[02 LIVE SYSTEMS]</span>
+            <span className="brand-led" aria-hidden="true" />
           </button>
+
+          <nav className="nav-links" aria-label="Main navigation">
+            {NAV_ITEMS.map(({ name, id }) => (
+              <button
+                key={id}
+                type="button"
+                className={`nav-link-btn ${activeSection === id ? "active" : ""}`}
+                onClick={() => handleNavigation(id)}
+              >
+                <span>{name}</span>
+              </button>
+            ))}
+          </nav>
+
+          <div className="nav-actions">
+            <a
+              href={PERSONAL_INFO.resumePath}
+              download
+              className="nav-resume-btn"
+            >
+              <FileDown size={14} />
+              <span>[RESUME]</span>
+            </a>
+
+            <button
+              className="menu-btn"
+              type="button"
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
-      </div>
+
+        {menuOpen && (
+          <div className="mobile-drawer">
+            {NAV_ITEMS.map(({ name, id }) => (
+              <button
+                key={id}
+                type="button"
+                className={`mobile-drawer-link ${activeSection === id ? "active" : ""}`}
+                onClick={() => handleNavigation(id)}
+              >
+                {name}
+              </button>
+            ))}
+            <a
+              href={PERSONAL_INFO.resumePath}
+              download
+              className="mobile-drawer-resume"
+              onClick={() => setMenuOpen(false)}
+            >
+              <FileDown size={15} />
+              <span>DOWNLOAD RESUME</span>
+            </a>
+          </div>
+        )}
+      </header>
 
       {menuOpen && (
-        <div className="mobile-drawer">
-          {NAV_ITEMS.map(({ name, id }) => (
-            <button
-              key={id}
-              type="button"
-              className={`mobile-drawer-link ${activeSection === id ? "active" : ""}`}
-              onClick={() => handleNavigation(id)}
-            >
-              {name}
-            </button>
-          ))}
-          <a
-            href={PERSONAL_INFO.resumePath}
-            download
-            className="mobile-drawer-resume"
-            onClick={() => setMenuOpen(false)}
-          >
-            <FileDown size={15} />
-            <span>DOWNLOAD RESUME</span>
-          </a>
-        </div>
+        <div
+          className="mobile-drawer-backdrop"
+          onClick={() => setMenuOpen(false)}
+          aria-hidden="true"
+        />
       )}
-    </header>
+    </>
   );
 }
 

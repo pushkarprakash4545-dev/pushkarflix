@@ -35,6 +35,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .hero-swiss-title {
@@ -163,6 +165,8 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .aluminum-unit.tilt-left {
@@ -297,12 +301,71 @@
 }
 
 @media (max-width: 820px) {
+  .hero-swiss {
+    width: min(1240px, 92%);
+    min-height: auto;
+    padding: 88px 0 36px;
+    gap: 18px;
+  }
+
   .hero-swiss-stage {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .aluminum-unit {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
   }
 
   .aluminum-unit.tilt-left,
   .aluminum-unit.tilt-right {
     transform: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .swiss-top-coords {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 0.64rem;
+  }
+
+  .hero-swiss-title {
+    font-size: clamp(2.35rem, 11.5vw, 3.2rem);
+  }
+
+  .swiss-spec-badge {
+    max-width: 100%;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    padding: 6px 10px;
+  }
+
+  .hero-swiss-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .btn-chrome-primary,
+  .btn-chrome-secondary {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+    padding: 10px 12px;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+  }
+
+  .swiss-metrics-row {
+    gap: 10px;
+  }
+
+  .swiss-bottom-bar {
+    flex-wrap: wrap;
+    gap: 8px;
   }
 }

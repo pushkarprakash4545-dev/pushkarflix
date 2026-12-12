@@ -60,6 +60,17 @@
     align-items: flex-start;
   }
 
+  .footer-nav {
+    gap: 4px 14px;
+  }
+
+  .footer-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 4px;
+  }
+
   .footer-meta {
     align-items: flex-start;
   }

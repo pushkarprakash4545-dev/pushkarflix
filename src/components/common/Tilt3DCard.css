@@ -1,9 +1,15 @@
 .tilt3d-perspective {
   perspective: 1100px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .tilt3d-card {
   position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   border-radius: 8px;
   background: linear-gradient(
     155deg,
@@ -41,5 +47,13 @@
 .tilt3d-inner {
   position: relative;
   z-index: 2;
+  width: 100%;
+  min-width: 0;
   transform: translateZ(14px);
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 820px) {
+  .tilt3d-inner {
+    transform: none;
+  }
 }

@@ -124,7 +124,7 @@ body.has-diamond-cursor * {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse), (max-width: 960px) {
   body.has-diamond-cursor,
   body.has-diamond-cursor * {
     cursor: auto !important;

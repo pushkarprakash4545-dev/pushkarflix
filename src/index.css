@@ -249,7 +249,7 @@ a {
 @media (max-width: 768px) {
   .section-shell {
     width: min(1240px, 92%);
-    padding: 68px 0;
+    padding: 52px 0;
   }
 
   section {

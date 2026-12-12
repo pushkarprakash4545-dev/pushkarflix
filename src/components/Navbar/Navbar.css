@@ -29,6 +29,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-height: 44px;
   background: none;
   border: none;
   padding: 4px 0;
@@ -130,8 +131,8 @@
   display: none;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 3px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: rgba(255, 255, 255, 0.04);
@@ -142,12 +143,19 @@
   display: none;
   flex-direction: column;
   gap: 6px;
-  padding: 14px 5% 20px;
+  padding: 14px 4% 20px;
   background: #090a0d;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
+.mobile-drawer-backdrop {
+  display: none;
+}
+
 .mobile-drawer-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   text-align: left;
   padding: 10px 12px;
   border-radius: 3px;
@@ -167,6 +175,8 @@
 
 .mobile-drawer-resume {
   margin-top: 8px;
+  width: 100%;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -197,5 +207,14 @@
 
   .mobile-drawer {
     display: flex;
+  }
+
+  .mobile-drawer-backdrop {
+    display: block;
+    position: fixed;
+    inset: 69px 0 0 0;
+    z-index: 45;
+    background: rgba(5, 6, 8, 0.72);
+    backdrop-filter: blur(6px);
   }
 }

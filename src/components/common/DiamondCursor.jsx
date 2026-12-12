@@ -16,7 +16,10 @@ function DiamondCursor() {
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion.matches) return undefined;
+    const coarsePointer = window.matchMedia("(hover: none), (pointer: coarse)");
+    if (reducedMotion.matches || coarsePointer.matches) {
+      return undefined;
+    }
 
     const interactiveSelector =
       'a, button, input, textarea, select, label, [role="button"], .tilt3d-card';

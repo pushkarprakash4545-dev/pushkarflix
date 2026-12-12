@@ -182,7 +182,49 @@
 }
 
 @media (max-width: 640px) {
+  .modal-backdrop {
+    padding: 12px;
+    align-items: start;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-height: calc(100svh - 24px);
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .modal-top {
+    position: sticky;
+    top: -16px;
+    z-index: 5;
+    margin: -16px -16px 0;
+    padding: 16px 16px 12px;
+    background: linear-gradient(180deg, #16181f 88%, rgba(22, 24, 31, 0.94) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .modal-top h3 {
+    font-size: 1.4rem;
+  }
+
+  .modal-close {
+    width: 44px;
+    height: 44px;
+  }
+
   .modal-feature-modules {
     grid-template-columns: 1fr;
+  }
+
+  .modal-footer-actions {
+    flex-direction: column;
+  }
+
+  .modal-btn-primary,
+  .modal-btn-secondary {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
   }
 }

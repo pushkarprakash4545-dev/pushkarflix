@@ -170,8 +170,13 @@ function SpaceChromeBg() {
         };
       };
 
+      // Smoothly dim solar glow & orbits when scrolling below Hero or on narrow mobile viewports
+      const scrollFade = Math.max(0.18, 1 - scrollOffset / 420);
+      const sunAlpha = (w < 768 ? 0.42 : 1) * scrollFade;
+
       // 3. Concentric Swiss Orbital Ellipses + Sample 3 Subtle Framing Vectors
       ctx.save();
+      ctx.globalAlpha = Math.max(0.35, scrollFade);
       ctx.translate(sunX, sunY);
       ctx.rotate(planeAngle);
 
@@ -260,10 +265,15 @@ function SpaceChromeBg() {
       };
 
       // Draw planets behind Sun
+      ctx.save();
+      ctx.globalAlpha = Math.max(0.38, scrollFade);
       backBodies.forEach(renderPlanet);
+      ctx.restore();
 
       // 4. Luminous Monochrome Liquid-Chrome Central Star (Sun)
       const sunR = 32 * sysScale;
+      ctx.save();
+      ctx.globalAlpha = sunAlpha;
       const corona = ctx.createRadialGradient(sunX, sunY, sunR * 0.25, sunX, sunY, sunR * 4.2);
       corona.addColorStop(0, "rgba(255, 255, 255, 0.72)");
       corona.addColorStop(0.28, "rgba(226, 232, 240, 0.26)");
@@ -300,9 +310,13 @@ function SpaceChromeBg() {
       ctx.shadowBlur = 24;
       ctx.fill();
       ctx.shadowBlur = 0;
+      ctx.restore();
 
       // Draw planets passing in front of Sun
+      ctx.save();
+      ctx.globalAlpha = Math.max(0.38, scrollFade);
       frontBodies.forEach(renderPlanet);
+      ctx.restore();
 
       if (!reducedMotion) {
         animId = window.requestAnimationFrame(draw);
